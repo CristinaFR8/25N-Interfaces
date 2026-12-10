@@ -110,11 +110,13 @@
     }
 
     .cuidar {
-            color: var(--destacado);
-            size: var(--tam-lema);
-            font-family: var(--familia-lema);
-            text-align: center;
-        }
+        grid-area: cuidar;
+        /* asigna el área cuidar en la cuadrícula del pie */
+        color: var(--destacado);
+        font-size: var(--tam-lema);
+        font-family: var(--familia-lema);
+        text-align: center;
+    }
 
     .telefono {
         grid-area: telefono;
@@ -126,42 +128,44 @@
 
     /* Adaptación a tablets y ordenadores */
     @media (min-width: 768px) {
-        .mano {
-            max-width: 60%;
-            max-height: auto;
-            border-radius: 80%;
+        .cartel {
+            max-width: 64rem;
+            /* limita el ancho máximo en ordenador para que no se estire en exceso */
+            padding-block-end: 2rem;
+            /* añade espacio inferior para que la mano no quede pegada al borde de la ventana */
         }
 
         .pie {
-            display: grid;
-            grid-template-columns: 3fr 2fr;
+            grid-template-columns: 1fr auto;
+            /* la columna izquierda ocupa el espacio libre para los textos y la derecha se ajusta al tamaño de la mano */
             grid-template-areas:
-            "cuidar chica"
-            "mano   chica"
-            "telefono   telefono"
-            "fuente     fuente";
-
-            
+                "cuidar   cuidar"
+                "telefono mano"
+                "fuente   mano";
+            align-items: center;
+            /* centra verticalmente el teléfono y la fuente respecto a la altura de la mano */
         }
 
-        .cuidar {
-            color: var(--destacado);
-            size: var(--tam-lema);
-            font-family: var(--familia-lema);
-            text-align: end;
+        .chica {
+            display: none;
+            /* oculta la ilustración de la chica en versión escritorio */
         }
 
-        .chica{
-            justify-content: end;
-            
-            width: 5rem;
-
-            max-width: 35%; 
-            max-height: auto;
-
+        .mano {
+            justify-self: end;
+            /* alinea la imagen de la mano a la derecha de su celda */
         }
 
-}
+        .telefono {
+            align-self: end;
+            /* pega el teléfono hacia abajo para que quede junto a la fuente */
+        }
+
+        .fuente {
+            align-self: start;
+            /* pega la fuente hacia arriba para que quede junto al teléfono */
+        }
+    }
 }
 
 /* Aspecto individual de los componentes (cabecera, img...)*/
@@ -260,6 +264,21 @@
     .fuente a {
         color: var(--texto);
         text-decoration: underline;
+    }
+
+    /* Aspecto visual de los componentes en tablets y ordenadores */
+    @media (min-width: 768px) {
+        .cuidar {
+            margin-block-end: var(--esp-m);
+            /* separa el eslogan de la fila inferior (teléfono/fuente y mano) */
+        }
+
+        .mano {
+            width: 11rem;
+            /* fija un ancho proporcionado a la mano en escritorio */
+            border-radius: 999px;
+            /* redondea los bordes para darle la forma ovalada del diseño */
+        }
     }
 
 }
