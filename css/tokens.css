@@ -40,37 +40,35 @@
 :root {
     /* ---------- Color ---------- */
 
-    --morado:         #82219A;
-    --morado-oscuro:  #542064;
-    --naranja:        #FFD08A;
-    --blanco:         #FFFFFF;
+    --morado:#82219A;
+    --morado-oscuro:#542064;
+    --naranja:#FFD08A;
+    --blanco:#FFFFFF;
 
-    --fondo:          var(--morado);
-    --fondo-cifra:    var(--morado-oscuro);
-    --texto:          var(--blanco);
-    --destacado:      var(--naranja);
+    --fondo: var(--morado);
+    --fondo-cifra: var(--morado-oscuro);
+    --texto: var(--blanco);
+    --destacado: var(--naranja);
 
     /* ---------- Tipografía ---------- */
 
-    --familia:          "Inria Serif Regular", serif;
+    --familia: "Inria Serif Regular", serif;
     --familia-cabecera: "Blinker", sans-serif;
-    --familia-titular:  "Inria Serif Bold", serif;
-    --familia-lema:     "Inria Sans", sans-serif;
+    --familia-titular: "Inria Serif Bold", serif;
+    --familia-lema: "Inria Sans", sans-serif;
 
-    --tam-cifra:      clamp(2.5rem, 10vw, 5.3125rem);
-    --tam-titular:    clamp(2.5rem, 4vw, 2.5rem);
+    --tam-titular: clamp(2rem, 4vw, 2.5rem);
     --tam-lema: clamp(1.75rem, 4vw, 2.5rem);
-    --tam-texto:      clamp(1.125rem, 3vw, 2.1875rem);
-    --tam-nota:       1.125rem;
-    --tam-cabecera:   1.25rem;
-    --tam-telefono:   clamp(1rem, 2.5vw, 1.75rem);
-    --tam-016:        clamp(1.25rem, 3vw, 2.0625rem);
+    --tam-texto: clamp(1.125rem, 3vw, 2.1875rem);
+    --tam-nota: 1.125rem;
+    --tam-cabecera: 1.25rem;
+    --tam-telefono: clamp(1rem, 2.5vw, 1.75rem);
+    --tam-016:clamp(1.25rem, 3vw, 2.0625rem);
 
     /* ---------- Espaciado ---------- */
 
     --esp-s: 0.5rem;
     --esp-m: 1.5rem;
-    --esp-l: 3rem;
 }
 
 /* ---------------------------------------------------------

@@ -1,6 +1,5 @@
 /* MOBILE FIRST */
-
-@layer reset, tokens, base, estructura, componentes, utilidades;
+@layer reset, tokens, base, estructura, componentes;
 @import url("tokens.css") layer(tokens);
 
 
@@ -12,69 +11,77 @@
         box-sizing: border-box;
         margin: 0;
         padding: 0;
-
     }
 
     img {
         display: block;
-        /* para quitarle el espacio de debajo */
+        /* elimina el espacio que aparece debajo de las imágenes */
         max-width: 100%;
-        /* Evita que la img sea mas ancho que su contenedor */
+        /* evita que la imagen sea más ancha que su contenedor */
         height: auto;
-        /* Que su ajuste sea proporcional al ancho de la img */
+        /* mantiene las proporciones originales de la imagen */
     }
 }
+
 
 /* Estilos generales (fondo, tipografías, colores) */
 @layer base {
     body {
         font-family: var(--familia);
-        /* establece la tipografia general del pag*/
+        /* establece la tipografía general de la página */
         background-color: var(--fondo);
+        /* establece el fondo morado */
         color: var(--texto);
-        /* color general del txt*/
+        /* establece el color blanco del texto */
         line-height: 1.4;
-        /* espacio entre cada linea de txt*/
+        /* altura de línea de 1,4 veces el tamaño de la fuente */
     }
 }
+
 
 /* Distribución de elementos Grid y Flexbox */
 @layer estructura {
     .cartel {
         display: grid;
-        /* tendra la disposicion de grid en 3 filas*/
+        /* distribuye el cartel en una cuadrícula */
         grid-template-columns: 1fr;
-        /* En una solo columna las 3 filas van a ir una debajo d la otra ya que es la disposicion movil */
+        /* una sola columna que ocupa el espacio disponible */
         grid-template-areas:
             "cabecera"
             "datos"
             "pie";
+        /* las tres áreas se colocan una debajo de otra */
         gap: var(--esp-m);
-        /* espacio entre cada componente */
+        /* espacio entre las áreas */
         padding-block-start: 2rem;
+        /* espacio interior superior */
         padding-inline: 2rem;
+        /* espacio interior a izquierda y derecha */
 
         /* Ocupa como mínimo toda la altura de la pantalla */
         min-height: 100vh;
 
-        /* Centra horizontalmente el cartel */
+        /* Centra horizontalmente el cartel cuando su ancho está limitado */
         margin-inline: auto;
     }
 
-    /* Le asignamos cada area a su respectiva etiqueta */
+    /* Le asignamos cada área a su respectiva etiqueta */
     .cabecera {
         grid-area: cabecera;
         display: flex;
         flex-direction: column;
+        /* coloca el párrafo y el contenedor de iconos uno debajo del otro */
         gap: var(--esp-m);
     }
 
     .iconos {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        /* dispone las img en 3 columnas iguales*/
+        /* distribuye las imágenes en tres columnas iguales */
         align-items: center;
+        /* centra verticalmente las imágenes dentro de sus celdas */
         justify-items: center;
+        /* centra horizontalmente las imágenes dentro de sus celdas */
         gap: var(--esp-s);
     }
 
@@ -82,22 +89,25 @@
         grid-area: datos;
         display: flex;
         flex-direction: column;
+        /* coloca el titular y el párrafo uno debajo del otro */
         gap: var(--esp-m);
-
     }
 
     .pie {
         grid-area: pie;
         display: grid;
         grid-template-columns: 3fr 2fr;
+        /* reparte el espacio disponible en una proporción 60 % y 40 % */
+        /* dos columnas y cuatro filas */
         grid-template-areas:
             "cuidar cuidar"
-            "mano   chica"
-            "telefono   chica"
-            "fuente     chica";
+            "mano chica"
+            "telefono chica"
+            "fuente chica";
         gap: var(--esp-s);
     }
 
+    /* Asignación de áreas */
     .mano {
         grid-area: mano;
     }
@@ -105,17 +115,13 @@
     .chica {
         grid-area: chica;
         align-self: end;
+        /* alinea la imagen verticalmente en la parte inferior de su área */
         justify-self: start;
-        margin-bottom: 0;
+        /* alinea la imagen horizontalmente al inicio de su área */
     }
 
     .cuidar {
         grid-area: cuidar;
-        /* asigna el área cuidar en la cuadrícula del pie */
-        color: var(--destacado);
-        font-size: var(--tam-lema);
-        font-family: var(--familia-lema);
-        text-align: center;
     }
 
     .telefono {
@@ -130,45 +136,47 @@
     @media (min-width: 768px) {
         .cartel {
             max-width: 64rem;
-            /* limita el ancho máximo en ordenador para que no se estire en exceso */
+            /* limita el ancho máximo para que no se estire en exceso */
             padding-block-end: 2rem;
-            /* añade espacio inferior para que la mano no quede pegada al borde de la ventana */
+            /* añade espacio interior inferior */
         }
 
         .pie {
             grid-template-columns: 1fr auto;
-            /* la columna izquierda ocupa el espacio libre para los textos y la derecha se ajusta al tamaño de la mano */
+            /* la columna izquierda ocupa el espacio libre para los textos
+            y la derecha se ajusta al tamaño de la mano */
             grid-template-areas:
                 "cuidar   cuidar"
                 "telefono mano"
                 "fuente   mano";
             align-items: center;
-            /* centra verticalmente el teléfono y la fuente respecto a la altura de la mano */
+            /* centra verticalmente los elementos dentro de sus áreas */
         }
 
         .chica {
             display: none;
-            /* oculta la ilustración de la chica en versión escritorio */
+            /* oculta la ilustración de la chica en pantallas grandes */
         }
 
         .mano {
             justify-self: end;
-            /* alinea la imagen de la mano a la derecha de su celda */
+            /* alinea la imagen de la mano a la derecha de su área */
         }
 
         .telefono {
             align-self: end;
-            /* pega el teléfono hacia abajo para que quede junto a la fuente */
+            /* alinea el teléfono hacia abajo para acercarlo a la fuente */
         }
 
         .fuente {
             align-self: start;
-            /* pega la fuente hacia arriba para que quede junto al teléfono */
+            /* alinea la fuente hacia arriba para acercarla al teléfono */
         }
     }
 }
 
-/* Aspecto individual de los componentes (cabecera, img...)*/
+
+/* Aspecto individual de los componentes */
 @layer componentes {
 
     /* Texto superior de la cabecera */
@@ -176,14 +184,18 @@
         font-family: var(--familia-cabecera);
         font-size: var(--tam-cabecera);
         font-weight: 700;
+        /* grosor en negrita */
         text-align: center;
     }
 
     /* Imágenes de la cabecera */
     .iconos img {
         width: 100%;
+        /* las imágenes se adaptan al ancho disponible */
         max-width: 120px;
+        /* no superan los 120 px de ancho */
         height: auto;
+        /* mantiene las proporciones originales */
     }
 
     /* Titular principal */
@@ -196,11 +208,13 @@
         border-radius: 1rem;
         padding: var(--esp-m);
         line-height: 1.1;
+        /* hace que el titular sea más compacto */
     }
 
     /* Porcentaje destacado */
     .datos h1 span {
         color: var(--destacado);
+        /* destaca el porcentaje en naranja */
     }
 
     /* Párrafo explicativo del dato */
@@ -212,24 +226,24 @@
     }
 
     /* Eslogan del cartel */
-    .datos h2 {
-        font-family: var(--familia-lema);
-        font-size: var(--tam-lema);
-        font-weight: 700;
+    .cuidar {
         color: var(--destacado);
+        font-size: var(--tam-lema);
+        font-family: var(--familia-lema);
         text-align: center;
     }
 
     /* Imagen de la mano 25N */
     .mano {
         width: 100%;
+        /* la imagen ocupa todo el ancho de su área */
         border-radius: 5rem;
     }
 
     /* Ilustración de la mujer */
     .chica {
-        width: calc(100% + var(--esp-m));
-        max-width: none;
+        width: 100%;
+        /* la imagen ocupa todo el ancho de su área */
     }
 
     /* Texto del teléfono de ayuda */
@@ -268,21 +282,11 @@
 
     /* Aspecto visual de los componentes en tablets y ordenadores */
     @media (min-width: 768px) {
-        .cuidar {
-            margin-block-end: var(--esp-m);
-            /* separa el eslogan de la fila inferior (teléfono/fuente y mano) */
-        }
-
         .mano {
             width: 11rem;
-            /* fija un ancho proporcionado a la mano en escritorio */
+            /* fija el ancho de la mano en pantallas grandes */
             border-radius: 999px;
-            /* redondea los bordes para darle la forma ovalada del diseño */
+            /* redondea los bordes para conseguir la forma ovalada */
         }
     }
-
 }
-
-
-/* Clases auxiliares reutilizables */
-@layer utilidades {}
